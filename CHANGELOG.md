@@ -1,6 +1,6 @@
 # GamesDice Changelog
 
-## Unreleased
+## 0.7.0 ( 16 December 2026 )
 
 * Allow a count of one to be omitted before `d` in any dice term. For example,
   `d6` means `1d6` and `2d8 + d6` means `2d8 + 1d6`.
