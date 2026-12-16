@@ -10,7 +10,8 @@ module GamesDiceParserResearch
              '1d6m:1.', '4d6k:2.', '1d6xx.r0.m0.', '1d6m1m2r1r2', "\0 1d6\0",
              "\t-\v2d6\r\n+\f3\t", "1d6\n+\t2", "#{'9' * 100}d#{'8' * 100}",
              "1d6m:1,#{'9' * 100}.", '1d6x.r1.k1.m2.'].freeze
-    INVALID = ['', nil, '+', '-', 'd6', '1D6', '1 d6', '1d 6', '1d6 k1', '1d6junk',
+    IMPLICIT_COUNTS = ['d6', '2d8 + d6', " \td4 - d6", 'd8m:1,2,d6.'].freeze
+    INVALID = ['', nil, '+', '-', 'd6d4', '1D6', '1 d6', '1d 6', '1d6 k1', '1d6junk',
                '1d6+', '1d6++2', '1d6 2', '1d6r', '1d6r-1', '1d6r:1', '1d6m:1,2,hi',
                '1d6r:1,add,-1.', '1d6m:1,2,a-b.', '1d6r:!=1.', '1d6k:1,Best.',
                '1d6x..', '4d6k1k2', "1d6\0+2", '１d6', "1d6\u00a0+2"].freeze
@@ -54,7 +55,7 @@ module GamesDiceParserResearch
 
     def differential
       valid = VALID + comparisons + permutations + generated
-      valid + INVALID + mutations(valid) + encoding_cases
+      valid + INVALID + IMPLICIT_COUNTS + mutations(valid) + encoding_cases
     end
 
     def encoding_cases

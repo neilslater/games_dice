@@ -32,7 +32,11 @@ seeded mutations, rejection, encodings, independent outputs, recovery after
 failure, PRNG isolation and agreement of rolls/explanations.
 
 Differential tests compare acceptance and complete constructor data, not exact
-exception classes or messages. They only normalize expected parse/encoding
+exception classes or messages. For production comparisons, the harness expands
+omitted counts at term boundaries (`d6` becomes `1d6`) only in the reference
+input. Production always sees the original text. Prototype comparisons use
+the original text on both sides, preserving historical rejection of `d6`.
+The tests only normalize expected parse/encoding
 failures; unexpected implementation errors must escape. Explicit characterization
 checks also cover invalid-input rejection and constructor validation boundaries.
 No test constructs dice for enormous integer grammar cases.

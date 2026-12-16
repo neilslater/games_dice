@@ -5,7 +5,16 @@ require 'helpers'
 RSpec.describe GamesDice::Parser, :aggregate_failures do
   let(:parser) { described_class.new }
 
-  { '  1d6junk' => 5, "\0\t1d6r:" => 5, '4d6k1k2' => 7, "1d6\n+?" => 4, '' => 0 }.each do |input, offset|
+  ['+', 'd', 'D6', 'd 6', '1 d6', 'd6d4', 'd6+', 'd6++d4'].each do |input|
+    it "rejects malformed notation #{input.inspect}" do
+      expect { parser.parse(input) }.to raise_error(GamesDice::ParseError)
+    end
+  end
+
+  {
+    '  1d6junk' => 5, '  d6junk' => 4, "\0\t1d6r:" => 5,
+    '4d6k1k2' => 7, "1d6\n+?" => 4, '' => 0
+  }.each do |input, offset|
     it "reports an original-input byte offset for #{input.inspect}" do
       expect { parser.parse(input) }.to raise_error(GamesDice::ParseError) { |error|
         expect(error.byte_offset).to eq(offset)
@@ -40,8 +49,14 @@ RSpec.describe GamesDice::Parser, :aggregate_failures do
     expect { GamesDice.create('1d6?') }.to raise_error(GamesDice::ParseError)
   end
 
-  it 'leaves semantic validation failures in the constructor' do
+  it 'preserves an explicit zero count for constructor validation' do
+    expect(parser.parse('0d6')[:bunches].first[:ndice]).to eq(0)
     expect { GamesDice.create('0d6') }.to raise_error(ArgumentError)
+  end
+
+  it 'leaves zero sides in shorthand for constructor validation' do
+    expect(parser.parse('d0')).to eq(parser.parse('1d0'))
+    expect { GamesDice.create('d0') }.to raise_error(ArgumentError)
   end
 
   it 'does not expose the retired Parslet diagnostic tree' do

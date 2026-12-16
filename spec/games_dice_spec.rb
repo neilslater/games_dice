@@ -5,6 +5,20 @@ require 'helpers'
 
 describe GamesDice, :aggregate_failures do
   describe '#create' do
+    {
+      'd4' => ['1d4', [1, 4]],
+      'd6 + 3' => ['1d6 + 3', [4, 9]],
+      '2d8 + d6' => ['2d8 + 1d6', [3, 22]]
+    }.each do |shorthand, (explicit, bounds)|
+      it "rolls and explains #{shorthand} exactly like #{explicit}" do
+        dice = described_class.create(shorthand, Random.new(123))
+        reference = described_class.create(explicit, Random.new(123))
+        expect([dice.minmax, reference.minmax]).to all(eq(bounds))
+        expect(dice.roll).to eq(reference.roll)
+        expect(dice.explain_result).to eq(reference.explain_result)
+      end
+    end
+
     it "converts a string such as '3d6+6' into a GamesDice::Dice object" do
       d = described_class.create '3d6+6'
       expect(d).to be_a GamesDice::Dice

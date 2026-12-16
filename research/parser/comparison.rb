@@ -7,6 +7,13 @@ module GamesDiceParserResearch
   module Comparison
     module_function
 
+    # Only the historical reference needs explicit counts when testing production.
+    def explicit_counts(input)
+      return input unless input.is_a?(String) && input.encoding.ascii_compatible? && input.valid_encoding?
+
+      input.gsub(/(?:\A[\s\0]*|[+-]\s*)(?=d[0-9])/) { |prefix| "#{prefix}1" }
+    end
+
     def outcome(parser, input)
       [:accepted, parser.parse(input)]
     rescue Parslet::ParseFailed, ParseError, GamesDice::ParseError, ArgumentError, Encoding::CompatibilityError

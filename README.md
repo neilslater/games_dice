@@ -278,17 +278,19 @@ with `Probabilities.from_h`. Only deserialize trusted data.
 
 ## String Dice Descriptions
 
-The dice descriptions are a mini-language. A simple six-sided die is described like this:
+Both `1d6` and `d6` describe a single six-sided die.
 
-    1d6
+The number before the lowercase `d` tells you how many dice to roll and add together.
+If you omit it, GamesDice rolls one die. The number after the `d` gives the number
+of sides on each die and is required. Spaces are allowed around the description,
+but keep the numbers and `d` together without spaces.
 
-where the first integer is the number of dice to add together, and the second number is the number
-of sides on each die. Spaces are allowed before the first number, and after the dice description, but
-not between either number and the "d".
+You can add and subtract integers and groups of dice, with optional spaces around
+the signs. You can omit a count of one anywhere in the expression, so `2d8 + d6`
+means the same as `2d8 + 1d6`.
 
-The dice mini-language allows for adding and subtracting integers and groups of dice in a list, e.g.
-
-    2d6 + 1d4
+    d6 + 3
+    2d8 + d6
     1d100 + 1d20 - 5
 
 That is the limit of combining dice and constants though, no multiplications, or bracketed constructs

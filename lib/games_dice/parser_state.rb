@@ -9,10 +9,12 @@ module GamesDice
     class State
       include Modifiers
 
+      # A number with optional die sides, or just the sides of a single die.
+      TERM_BODY = /(?:([0-9]+)(?:d([0-9]+))?|d([0-9]+))/
       # Initial term permits an omitted plus sign, as in 2d6.
-      FIRST_TERM = /([+-]?)\s*([0-9]+)(?:d([0-9]+))?/
+      FIRST_TERM = /([+-]?)\s*#{TERM_BODY}/
       # Subsequent terms require an explicit sign to prevent prefix acceptance.
-      NEXT_TERM = /([+-])\s*([0-9]+)(?:d([0-9]+))?/
+      NEXT_TERM = /([+-])\s*#{TERM_BODY}/
 
       # Starts a fresh scan without mutating the original string.
       # @param [String] input Original text, before boundary whitespace removal.
@@ -38,8 +40,8 @@ module GamesDice
       def term(pattern)
         fail_at('Expected signed dice term or integer') unless @scanner.scan(pattern)
         multiplier = @scanner[1] == '-' ? -1 : 1
-        number = @scanner[2].to_i
-        sides = @scanner[3]
+        number = (@scanner[2] || '1').to_i
+        sides = @scanner[3] || @scanner[4]
         sides ? add_bunch(number, sides.to_i, multiplier) : @offset += multiplier * number
         @scanner.skip(/\s*/)
       end

@@ -18,7 +18,8 @@ require 'games_dice/marshal'
 # GamesDice is a library for simulating dice combinations used in dice and board games.
 module GamesDice
   # Creates an instance of GamesDice::Dice from a string description.
-  # @param [String] dice_description Uses a variation of common game notation, examples: '1d6', '3d8+1d4+7', '5d10k2'
+  # @param [String] dice_description Dice notation, such as 'd6', '2d8 + d6' or '5d10k2'.
+  #   An omitted count before 'd' means one die.
   # @param [#rand] prng Optional random number generator, default is to use Ruby's built-in #rand()
   # @return [GamesDice::Dice] A new dice object.
   # @raise [GamesDice::ParseError] For invalid notation or input encoding.

@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+* Allow a count of one to be omitted before `d` in any dice term. For example,
+  `d6` means `1d6` and `2d8 + d6` means `2d8 + 1d6`.
 * Replace the runtime Parslet parser with a direct Ruby scanner, reducing parsing overhead
-  for one-shot text rolls without caching definitions or changing accepted notation.
+  for one-shot text rolls without caching definitions. The scanner migration itself
+  preserved the existing notation.
 * **Breaking parser error API change:** raise `GamesDice::ParseError < GamesDice::Error`
   for invalid notation and input encoding. Report zero-based byte offsets in the original
   input; preserve encoding exceptions as causes and propagate custom coercion/constructor errors.
