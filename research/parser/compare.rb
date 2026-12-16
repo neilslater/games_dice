@@ -29,7 +29,8 @@ module GamesDiceParserResearch
     private
 
     def mismatch(text)
-      expected = Comparison.outcome(@reference, text)
+      reference_input = @implementation == 'production' ? Comparison.explicit_counts(text) : text
+      expected = Comparison.outcome(@reference, reference_input)
       actual = Comparison.outcome(@scanner, text)
       { input: text, expected: expected, actual: actual } unless expected == actual
     end

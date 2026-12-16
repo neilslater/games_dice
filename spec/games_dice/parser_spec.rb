@@ -6,6 +6,21 @@ describe GamesDice::Parser, :aggregate_failures do
   describe '#parse' do
     let(:parser) { described_class.new }
 
+    {
+      'd4' => '1d4',
+      'd6 + 3' => '1d6 + 3',
+      '2d8 + d6' => '2d8 + 1d6',
+      '- d12+d4' => '- 1d12+1d4',
+      '5 - d6r1' => '5 - 1d6r1',
+      '+d006' => '+1d006',
+      'd10r1xk1m4' => '1d10r1xk1m4',
+      'd8m:1,2,d6.' => '1d8m:1,2,d6.'
+    }.each do |shorthand, explicit|
+      it "parses #{shorthand} exactly like #{explicit}" do
+        expect(parser.parse(shorthand)).to eql(parser.parse(explicit))
+      end
+    end
+
     it 'parse simple dice sums' do
       variations = {
         '1d6' => { bunches: [{ ndice: 1, sides: 6, multiplier: 1 }], offset: 0 },

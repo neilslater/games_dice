@@ -61,6 +61,10 @@ RSpec.describe GamesDiceParserResearch::Scanner, :aggregate_failures do
     end
   end
 
+  it 'retains the historical requirement for a count in the prototype' do
+    expect { described_class.new.parse('d6') }.to raise_error(GamesDiceParserResearch::ParseError)
+  end
+
   describe GamesDiceParserResearch::ReferenceParser do
     it 'exposes Parslet failure causes and normalized-input positions in the reference behavior' do
       expect { described_class.new.parse('1d6junk') }.to raise_error(Parslet::ParseFailed) { |error|

@@ -11,7 +11,7 @@ GIT
 PATH
   remote: .
   specs:
-    games_dice (0.6.0)
+    games_dice (0.7.0)
 
 GEM
   remote: https://rubygems.org/

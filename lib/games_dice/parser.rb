@@ -8,7 +8,8 @@ module GamesDice
   # Instances can be reused; each call owns its mutable scanning state and results.
   class Parser
     # Converts an entire dice expression into options for {Dice}.
-    # @param [#to_s] description Dice notation, such as '2d20k1+5'.
+    # @param [#to_s] description Dice notation, such as '2d20k1+5' or 'd6 + 3'.
+    #   Each omitted die count defaults to one.
     # @return [Hash] Independent :bunches array and signed :offset integer.
     # @raise [ParseError] For invalid notation or unsupported/invalid input encoding.
     #   Exceptions raised by the input's #to_s method propagate unchanged.

@@ -12,7 +12,8 @@ RSpec.describe GamesDice::Parser do
 
   GamesDiceParserResearch::Corpus.differential.each_with_index do |input, index|
     it "matches reference acceptance and constructor data for case #{index}: #{input.inspect}" do
-      expected = GamesDiceParserResearch::Comparison.outcome(reference, input)
+      explicit = GamesDiceParserResearch::Comparison.explicit_counts(input)
+      expected = GamesDiceParserResearch::Comparison.outcome(reference, explicit)
       expect(GamesDiceParserResearch::Comparison.outcome(scanner, input)).to eq(expected)
     end
   end
