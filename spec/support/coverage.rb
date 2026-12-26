@@ -4,9 +4,8 @@ require 'simplecov'
 
 SimpleCov.start do
   enable_coverage :branch
-  track_files 'lib/**/*.rb'
-  add_filter { |source| !source.filename.start_with?(File.join(SimpleCov.root, 'lib/')) }
+  cover 'lib/**/*.rb'
   coverage_dir 'coverage/ruby'
-  use_merging false
+  merging false
   minimum_coverage line: 95, branch: 95
 end
