@@ -18,7 +18,7 @@ describe SimpleCov, :aggregate_failures do
   end
 
   it 'accepts fully covered Ruby code' do
-    output, status = coverage_result('[true, false].each { |flag| flag ? 1 : 2 }')
+    output, status = coverage_result("[true, false].each { |flag| flag ? 1 : 2 }\n")
     expect(status).to be_success, output
   end
 
@@ -29,14 +29,15 @@ describe SimpleCov, :aggregate_failures do
   end
 
   it 'rejects a branch shortfall even when every line runs' do
-    output, status = coverage_result('[true].each { |flag| flag ? 1 : 2 }')
+    output, status = coverage_result("[true].each { |flag| flag ? 1 : 2 }\n")
     expect(status.exitstatus).to eq(2)
-    expect(output).to include('Line Coverage: 100.0%', 'Branch coverage', 'expected minimum coverage (95.00%)')
+    expect(output).to include('Line coverage: 1 / 1 (100.00%)')
+    expect(output).to include('Branch coverage (50.00%) is below the expected minimum coverage (95.00%)')
   end
 
   it 'counts maintained Ruby files that were never loaded' do
     output, status = coverage_result("class Unloaded\n  def value\n    1\n  end\nend\n", load_source: false)
     expect(status.exitstatus).to eq(2)
-    expect(output).to include('Line Coverage: 0.0%')
+    expect(output).to include('Line coverage (0.00%) is below the expected minimum coverage (95.00%)')
   end
 end
