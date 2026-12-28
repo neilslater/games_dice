@@ -12,8 +12,10 @@ describe SimpleCov, :aggregate_failures do
 
   def coverage_result(source, load_source: true)
     with_source(source) do |directory|
-      code = load_source ? 'require "./lib/probe"' : ''
-      Open3.capture2e(RbConfig.ruby, '-r', coverage_setup, '-e', code, chdir: directory)
+      # On Ruby 4.1, command-line -r can load SimpleCov before Bundler's RUBYOPT setup.
+      paths = [coverage_setup]
+      paths << './lib/probe' if load_source
+      Open3.capture2e(RbConfig.ruby, '-e', 'ARGV.each { |path| require path }', *paths, chdir: directory)
     end
   end
 
