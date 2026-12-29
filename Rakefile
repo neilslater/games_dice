@@ -16,7 +16,7 @@ RSpec::Core::RakeTask.new(:spec) do |t|
 end
 
 YARD::Rake::YardocTask.new do |t|
-  t.files   = ['lib/**/*.rb']
+  t.files = ['lib/**/*.rb']
 end
 
 gemspec = Gem::Specification.load('games_dice.gemspec')

@@ -8,7 +8,7 @@ gemspec
 gem 'bundler-audit', '~> 0.9', require: false
 gem 'ncs_rubocop_conf',
     github: 'neilslater/ncs_rubocop_conf',
-    tag: 'v0.2.1',
+    tag: 'v0.3.1',
     require: false
 # Retained reference parser and historical comparisons also need Parslet after migration.
 gem 'parslet', '~> 2.0', require: false
